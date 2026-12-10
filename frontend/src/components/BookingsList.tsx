@@ -1,4 +1,6 @@
 import type { Booking } from "@/api/bookingApi";
+import BookingActions from "@/components/booking/BookingActions";
+import BookingDataStatus from "@/components/booking/BookingDataStatus";
 
 interface ProviderBookingsListProps {
     bookings: Booking[] | undefined;
@@ -8,9 +10,8 @@ const BookingsList = ({bookings}: ProviderBookingsListProps) => {
 
     
     const bookingsData = bookings ?? [];
-    console.log(bookingsData)
 
-    if (!bookingsData) {
+    if (bookingsData.length === 0) {
         return (
           <div className="mt-8 rounded-xl border border-white/10 p-8 text-center">
             <p className="text-white/60">No bookings found.</p>
@@ -87,13 +88,13 @@ const BookingsList = ({bookings}: ProviderBookingsListProps) => {
                         ₹{booking?.price}
                         </td>
 
-                        {/* <td className="px-4 py-4">
-                        <bookingDataStatus status={bookingData.status} />
+                        <td className="px-4 py-4">
+                            <BookingDataStatus status={booking.status} />
                         </td>
 
                         <td className="px-4 py-4">
-                        <BookingActions booking={booking} />
-                        </td> */}
+                            <BookingActions booking={booking} />
+                        </td>
                     </tr>
                     ))}
                 </tbody>
