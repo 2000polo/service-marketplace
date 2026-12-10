@@ -135,6 +135,40 @@ export const getBookings = async (
     return data;
 };
 
+export interface UpdateBookingStatusResponse {
+    success: boolean;
+    message: string;
+    booking: Booking;
+}
+
+export const updateBookingStatus = async (
+    bookingId: string,
+    status: "accepted" | "in_progress" | "completed",
+    token: string
+): Promise<UpdateBookingStatusResponse> => {
+    const response = await fetch(
+        `${API_URL}/bookings/${bookingId}/status`,
+        {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ status }),
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            data.message || "Failed to update booking status"
+        );
+    }
+
+    return data;
+};
+
 export const cancelBooking = async (
     bookingId: string,
     token: string

@@ -10,7 +10,7 @@ const ProviderDashboard = () => {
     const { token, user } = useAuth()
 
     const { data, isLoading, isError } = useQuery({
-        queryKey: ["provider", "services"],
+        queryKey: [user?._id, "services"],
         queryFn: () => getProviderService(token!),
         enabled: !!token,
     })
@@ -24,7 +24,7 @@ const ProviderDashboard = () => {
     const { data: bookingsData, 
         // error: bookingsError, isLoading: bookingLoading 
     } = useQuery({
-        queryKey: ["provider", "bookings"],
+        queryKey: [ user?._id, "bookings"],
         queryFn: () => getBookings(token!),
         enabled: !!token,
     })
